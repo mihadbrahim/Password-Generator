@@ -2,9 +2,9 @@ const LOWERCASE = "abcdefghijklmnopqrstuvwxyz";
 const UPPERCASE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const NUMBERS = "0123456789";
 const SYMBOLS = "!@#$%^&*()-_=+[]{};:,.?";
-const DEFAULT_LENGTH = 15;
 const allChars = LOWERCASE + UPPERCASE + NUMBERS + SYMBOLS;
 
+const lengthInput = document.querySelector("#length");
 const generateBtn = document.querySelector("#generator");
 
 const firstPassword = document.querySelector("#first-pass");
@@ -25,6 +25,7 @@ function getRandomIndex(max) {
 }
 
 generateBtn.addEventListener("click", () => {
-  firstPassword.textContent = generatePassword(DEFAULT_LENGTH);
-  secondPassword.textContent = generatePassword(DEFAULT_LENGTH);
+  const length = Number(lengthInput.value);
+  firstPassword.textContent = generatePassword(length);
+  secondPassword.textContent = generatePassword(length);
 });

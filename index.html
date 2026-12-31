@@ -15,6 +15,17 @@
     <main>
       <h1>Generate a random password</h1>
       <p>Never use an insecure password again.</p>
+      <label for="length">Password length</label>
+      <input id="length" type="number" min="8" max="64" value="15" />
+      <fieldset>
+        <legend>Include:</legend>
+        <input id="uppercase" type="checkbox" />
+        <label for="uppercase">Uppercase</label>
+        <input id="numbers" type="checkbox" />
+        <label for="numbers">Numbers</label>
+        <input id="symbols" type="checkbox" />
+        <label for="symbols">Symbols</label>
+      </fieldset>
       <button id="generator">Generate password</button>
       <hr />
       <div>
