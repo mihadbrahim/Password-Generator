@@ -6,7 +6,7 @@ const allChars = LOWERCASE + UPPERCASE + NUMBERS + SYMBOLS;
 
 const lengthInput = document.querySelector("#length");
 const generateBtn = document.querySelector("#generator");
-
+const message = document.querySelector(".message");
 const firstPassword = document.querySelector("#first-pass");
 const secondPassword = document.querySelector("#second-pass");
 
@@ -26,6 +26,25 @@ function getRandomIndex(max) {
 
 generateBtn.addEventListener("click", () => {
   const length = Number(lengthInput.value);
+
+  if (length < 8 || length > 64) {
+    message.textContent = "length should be from 8 - 64";
+    return;
+  }
+  message.textContent = "";
   firstPassword.textContent = generatePassword(length);
   secondPassword.textContent = generatePassword(length);
 });
+
+async function copyPassword(password) {
+  if (password === "") return;
+
+  await navigator.clipboard.writeText(password);
+  message.textContent = "Copied!";
+}
+firstPassword.addEventListener("click", () =>
+  copyPassword(firstPassword.textContent),
+);
+secondPassword.addEventListener("click", () =>
+  copyPassword(secondPassword.textContent),
+);
