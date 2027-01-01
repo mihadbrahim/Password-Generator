@@ -1,6 +1,7 @@
 # Password Generator
 
 Creates two random passwords at a time, with the length and characters you choose.
+live DEMO: https://effulgent-narwhal-8971e3.netlify.app
 
 ![Password generator with a length input, three checkboxes and two passwords](images/screenshot.png)
 
