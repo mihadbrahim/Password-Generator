@@ -1,9 +1,38 @@
-Random Password Generator
+# Password Generator
 
-![Password Generator Screenshot](images/screenshot for feature.png)
+Creates two random passwords at a time, with the length and characters you choose.
 
-Tech Stack
+![Password generator with a length input, three checkboxes and two passwords](images/screenshot.png)
 
-- **HTML5:** Semantic structure for controls, password output fields, and interactive triggers.
-- **CSS3:** Responsive Flexbox layout, custom button states, and clean visual hierarchy.
-- **JavaScript (ES6+):** `Math.random()` / `Math.floor()` character-pool indexing, Clipboard API integration, and dynamic DOM updates.
+## Features
+
+- Choose a length from 8 to 64 characters, with an error message for anything else
+- Include uppercase letters, numbers and symbols with checkboxes
+- Click a password to copy it
+- Responsive layout for phones and desktop
+
+## Built with
+
+- **HTML:** labels, `fieldset` and `legend` for accessible controls
+- **CSS:** Grid, `max-width` and a media query
+- **JavaScript:** no libraries
+
+## How it works
+
+- `getAllowedChars()` builds the list of characters from the ticked boxes. Lowercase is always included.
+- `generatePassword(length, chars)` picks random characters from that list.
+- `getRandomIndex(max)` uses `crypto.getRandomValues()`, because `Math.random()` can be predicted and is not safe for passwords.
+
+## Run it
+
+Clone the repo and open `index.html` in your browser. There is nothing to install.
+
+```bash
+git clone https://github.com/mihadbrahim/Password-Generator.git
+```
+
+## What I learned
+
+- Checking user input in JavaScript, because `min` and `max` do not stop typing
+- Passing values between functions instead of using one fixed global list
+- Waiting for the clipboard with `async` and `await`
